@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $E$ be a finite-dimensional complex Hilbert space and let $\\sigma_{E\\mid ab}$, for $a,b\\in\\{0,1\\}$, be Eve’s four conditional density operators conditioned on Alice’s and Bob’s binary outputs in a key-generation round before bit symmetrization.",
+      "id": "finite-ensemble",
+      "lean_fragment": "∀ (d : ℕ) (sigma : Bool → Bool → StasiukLutkenhausTanErasure.DensityState (Fin d)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $\\sigma_{E\\mid ab}$ is positive semidefinite with trace one.",
+      "id": "density-operators",
+      "lean_fragment": "{rho : CStarMatrix n n ℂ // 0 ≤ rho ∧ Matrix.trace rho = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\bar a=a\\oplus 1$ and $\\bar b=b\\oplus 1$. On $E\\otimes T$, where $T$ is the public flip-bit register, form the states in equation (6) of the paper",
+      "id": "complements-and-flag",
+      "lean_fragment": "if i.2 then (sigma (!a) (!b)).val i.1 j.1 else (sigma a b).val i.1 j.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_{ET\\mid ab}\n=\\tfrac12\\sigma_{E\\mid ab}\\otimes |0\\rangle\\langle 0|_T\n+\\tfrac12\\sigma_{E\\mid\\bar a\\bar b}\\otimes |1\\rangle\\langle 1|_T.",
+      "id": "half-weight-blocks",
+      "lean_fragment": "if i.2 = j.2 then\n      (1 / 2 : ℂ) *\n        (if i.2 then (sigma (!a) (!b)).val i.1 j.1 else (sigma a b).val i.1 j.1)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $E$ and every choice of the four states, does there exist a single completely positive trace-preserving map $\\Phi$ from operators on $E\\otimes T$ to operators on $E\\otimes T$ satisfying the following equalities?",
+      "id": "one-joint-completely-positive-map",
+      "lean_fragment": "∃ channel : CompletelyPositiveMap\n        (CStarMatrix (Fin d × Bool) (Fin d × Bool) ℂ)\n        (CStarMatrix (Fin d × Bool) (Fin d × Bool) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "single completely positive trace-preserving map $\\Phi$ from operators on $E\\otimes T$ to operators on $E\\otimes T$",
+      "id": "trace-preservation",
+      "lean_fragment": "(∀ x : CStarMatrix (Fin d × Bool) (Fin d × Bool) ℂ,\n        Matrix.trace (channel x) = Matrix.trace x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Phi(\\rho_{ET\\mid 00}) &= \\rho_{ET\\mid 00},",
+      "id": "preserve-correct-00",
+      "lean_fragment": "channel (rho false false) = rho false false ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Phi(\\rho_{ET\\mid 11}) &= \\rho_{ET\\mid 11},",
+      "id": "preserve-correct-11",
+      "lean_fragment": "channel (rho true true) = rho true true ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Phi(\\rho_{ET\\mid 01}) &= \\Phi(\\rho_{ET\\mid 10})",
+      "id": "identify-error-outputs",
+      "lean_fragment": "channel (rho false true) = channel (rho true false)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9f0c7eb156a69159741099f409dbf66739c359de",
+  "reading": {
+    "en": {
+      "contribution": "The formal target quantifies over every finite-dimensional ensemble of four density operators, constructs the two equally weighted flag blocks of equation (6), and asks for a joint CPTP map satisfying the two exact fixed-point requirements and equality of the two error outputs. The frozen target is oriented as the positive assertion. The archived upstream result provides a citation for its negation.",
+      "credit": "Mikka Stasiuk, Norbert Lütkenhaus and Ernest Y.-Z. Tan posed the operational conjecture in arXiv:2212.06975v3, §III A, p. 5. TrureTuring issue #24328 fixes the operational interpretation. The independent formal refutation is TrureTuring’s fixed declaration D5.S3.Quantum.Foundation.StasiukLutkenhausTanErrorStateErasureRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Theorems 1 and 2 use the non-logarithmic quantum Chernoff divergence for the repetition-code protocol. Theorem 2 additionally assumes equal error states. The proposed single operation on Eve’s joint side information would enforce this equality while preserving both correct states, addressing the operational obstruction identified immediately after Theorem 2.",
+      "statement": "Let $E$ be a finite-dimensional complex Hilbert space and let $\\sigma_{E\\mid ab}$, for $a,b\\in\\{0,1\\}$, be Eve’s four conditional density operators conditioned on Alice’s and Bob’s binary outputs in a key-generation round before bit symmetrization. Write $\\bar a=a\\oplus 1$ and $\\bar b=b\\oplus 1$. On $E\\otimes T$, where $T$ is the public flip-bit register, form the states in equation (6) of the paper\n$$\n\\rho_{ET\\mid ab}\n=\\tfrac12\\sigma_{E\\mid ab}\\otimes |0\\rangle\\langle 0|_T\n+\\tfrac12\\sigma_{E\\mid\\bar a\\bar b}\\otimes |1\\rangle\\langle 1|_T.\n$$\n\nFor every such $E$ and every choice of the four states, does there exist a single completely positive trace-preserving map $\\Phi$ from operators on $E\\otimes T$ to operators on $E\\otimes T$ satisfying the following equalities?\n$$\n\\begin{aligned}\n\\Phi(\\rho_{ET\\mid 00}) &= \\rho_{ET\\mid 00},\\\\\n\\Phi(\\rho_{ET\\mid 11}) &= \\rho_{ET\\mid 11},\\\\\n\\Phi(\\rho_{ET\\mid 01}) &= \\Phi(\\rho_{ET\\mid 10})\n\\end{aligned}\n$$",
+      "title": "Stasiuk–Lütkenhaus–Tan operational error-state erasure conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个有限维 Eve 系统及任意四个密度算子量化，按式 (6) 构造两个等权正交公开旗块，再要求同一个作用于整个 ET 的完全正保迹映射同时满足两个正确态的精确保持和两个错误输出相等。目标登记为正向猜想，固定上游声明提供该命题的否证引用。",
+      "credit": "Mikka Stasiuk、Norbert Lütkenhaus 与 Ernest Y.-Z. Tan 在 arXiv:2212.06975v3 第 III A 节第 5 页定理 2 后提出操作性猜想。TrureTuring 预注册 #24328 固定其联合信道表述，形式化否证归属于固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 中的 StasiukLutkenhausTanErrorStateErasureRefutation.result。",
+      "motivation": "论文的定理 1 和定理 2 使用非对数量子切尔诺夫散度分析重复码优势提纯，定理 2 额外要求两个错误态相等。若存在作者猜想的操作，就能在分别保持两个正确态的同时使错误态相同，从而解决必要条件分析中的这一操作性问题。",
+      "statement": "设 $E$ 为有限维复希尔伯特空间，$\\sigma_{E\\mid ab}$ 为对称化前，Eve 在密钥生成轮次中以 Alice 与 Bob 的输出 $a,b\\in\\{0,1\\}$ 为条件得到的四个密度算子。记 $\\bar a=a\\oplus 1$、$\\bar b=b\\oplus 1$。在 $E\\otimes T$ 上按原文式 (6) 定义条件态，其中 $T$ 为公开翻转比特寄存器。\n$$\n\\rho_{ET\\mid ab}\n=\\tfrac12\\sigma_{E\\mid ab}\\otimes |0\\rangle\\langle 0|_T\n+\\tfrac12\\sigma_{E\\mid\\bar a\\bar b}\\otimes |1\\rangle\\langle 1|_T.\n$$\n\n对每个这样的 $E$ 和任意四个条件态，是否都存在同一个从 $E\\otimes T$ 上的算子到 $E\\otimes T$ 上的算子的完全正保迹映射 $\\Phi$，同时满足下列三式？\n$$\n\\begin{aligned}\n\\Phi(\\rho_{ET\\mid 00}) &= \\rho_{ET\\mid 00},\\\\\n\\Phi(\\rho_{ET\\mid 11}) &= \\rho_{ET\\mid 11},\\\\\n\\Phi(\\rho_{ET\\mid 01}) &= \\Phi(\\rho_{ET\\mid 10})\n\\end{aligned}\n$$",
+      "title": "Stasiuk–Lütkenhaus–Tan 的操作性错误态擦除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215224-C6D0-stasiuk-lutkenhaus-tan-error-state-erasure",
+  "review_scope": {
+    "boundary_cases": "Dimension zero has no trace-one conditional states. Dimension one and every higher finite dimension are allowed. Coincident or rank-deficient states are included, and off-diagonal flag blocks are zero. The channel may act on arbitrary input operators and is required to satisfy all three equalities at once.",
+    "correspondence": {
+      "conclusion": "For each dimension and each ensemble there exists one CPTP map with exact fixed points at both correct labels 00 and 11 and identical outputs for the two error labels 01 and 10. This is the positive conjecture, and wishpool_disproof supplies the direction for a submitted refutation.",
+      "correspondence": "The frozen README and Target.lean agree on the finite domain, four inputs, complements, two half-weight orthogonal flag blocks, joint channel type, universal trace preservation, both correct-state equalities and the error-output equality. The actual decoded bilingual publication reproduces these requirements and is rendered by the supplied KaTeX record.",
+      "definitions": "The density-state subtype enforces positivity and trace one. Fin d × Bool is a basis of ET and the diagonal flag blocks in rhoET implement the two terms of equation (6) literally, using Boolean negation for the complemented outputs. The channel has a completely positive map type and a separate universal trace identity.",
+      "hypotheses": "All four normalized conditional input states share the same finite-dimensional complex Hilbert space. The public flip bit is binary with the two one-half coefficients displayed in equation (6). No initial equality or distinguishability of the states is required. The existential operation is allowed to act jointly on the entire ET system.",
+      "reviewer": "site-review-u1L-K0rTdOFPRIC04x_un_r6SoW8wSamFw63wR5KzvE",
+      "scope": "The target formalizes the precise finite-dimensional operation in the paragraph after Theorem 2. The broader question of existence of an observationally equivalent replacement attack satisfying equal error states, the theorem’s key-rate conclusion, and other open research questions in the article require independent statements. The prior-solution reference and source registration preserve the authors’ original conjecture and the separate TrureTuring refutation.",
+      "source_statement": "arXiv:2212.06975v3, §III A, p. 5, immediately after Theorem 2, proposes that Eve can always operate on her side information to make the two error states equal while keeping the two correct states unchanged. The flagged conditional states are written in equation (6), §II, p. 3, with the pre-symmetrization states specified in equation (4), p. 2. Issue #24328 fixes the finite-dimensional operational interpretation."
+    },
+    "dependencies": "The frozen target imports Mathlib completely positive maps, C-star matrices and matrix order. Its data and all equalities are defined directly in Target.lean. The fixed upstream result uses the same rhoET expression and packages complete positivity and universal trace preservation as QuantumChannel. The declared solution cites that result at the full SHA, with CI responsible for elaboration and verification.",
+    "domains": "Finite complex Hilbert spaces are represented in an orthonormal basis by Fin d; the two outcome labels and public flag are Boolean. CStarMatrix represents the full square complex matrix algebra on Fin d × Bool, so the channel has the stipulated joint domain and codomain.",
+    "nonvacuity": "There are valid normalized density operators in every positive dimension. In dimension one four identical scalar states produce identical normalized flagged matrices, and the identity channel satisfies all requirements in this instance. The universal assertion also includes unequal conditional states.",
+    "preparer": "site-publication-9f0c7eb156a69159741099f409dbf66739c359de",
+    "reviewer": "site-review-u1L-K0rTdOFPRIC04x_un_r6SoW8wSamFw63wR5KzvE",
+    "source_sha256": "691cb16a9c9bd5491480fe6f77270bb5f9c15803937271c0e7672e84714e570e",
+    "target_digest": "02c837cd62054dfa2fec5b176ae0b975b7342cc7f44f6343a5070120487ba2f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikka Stasiuk",
+      "Norbert Lütkenhaus",
+      "Ernest Y.-Z. Tan"
+    ],
+    "locator": "arXiv:2212.06975v3, §III A, p. 5, paragraph immediately after Theorem 2, beginning “Observe that Theorems 1 and 2 yield almost complementary” and containing “Eve can indeed always perform an operation on her side-information”. See §II, p. 3, equations (5)–(6) for the public flag and its two branches.",
+    "path": "README.md",
+    "prior_credit": "Stasiuk, Lütkenhaus and Tan posed the conjecture in the paragraph following Theorem 2. TrureTuring’s D5.S3.Quantum.Foundation.StasiukLutkenhausTanErrorStateErasureRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 refutes the universal operational assertion with an Eve system of dimension two, keeping the full public bit and allowing an arbitrary joint channel on ET.",
+    "revision": "9f0c7eb156a69159741099f409dbf66739c359de",
+    "sha256": "691cb16a9c9bd5491480fe6f77270bb5f9c15803937271c0e7672e84714e570e"
+  },
+  "source_digest": "691cb16a9c9bd5491480fe6f77270bb5f9c15803937271c0e7672e84714e570e",
+  "sources": {
+    "README.md": {
+      "sha256": "691cb16a9c9bd5491480fe6f77270bb5f9c15803937271c0e7672e84714e570e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.CStarMatrix\nimport Mathlib.Analysis.Matrix.Order\n\nopen scoped CStarAlgebra ComplexOrder MatrixOrder\n\n/-- A positive semidefinite complex matrix of trace one. -/\ndef StasiukLutkenhausTanErasure.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {rho : CStarMatrix n n ℂ // 0 ≤ rho ∧ Matrix.trace rho = 1}\n\n/-- Equation (6), with both public flag values and their equal weights. -/\nnoncomputable def StasiukLutkenhausTanErasure.rhoET {d : ℕ}\n    (sigma : Bool → Bool → StasiukLutkenhausTanErasure.DensityState (Fin d))\n    (a b : Bool) : Matrix (Fin d × Bool) (Fin d × Bool) ℂ :=\n  fun i j =>\n    if i.2 = j.2 then\n      (1 / 2 : ℂ) *\n        (if i.2 then (sigma (!a) (!b)).val i.1 j.1 else (sigma a b).val i.1 j.1)\n    else 0\n\n/-- The operational conjecture after Theorem 2 of arXiv:2212.06975v3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (sigma : Bool → Bool → StasiukLutkenhausTanErasure.DensityState (Fin d)),\n    let rho (a b : Bool) := CStarMatrix.ofMatrix (StasiukLutkenhausTanErasure.rhoET sigma a b)\n    ∃ channel : CompletelyPositiveMap\n        (CStarMatrix (Fin d × Bool) (Fin d × Bool) ℂ)\n        (CStarMatrix (Fin d × Bool) (Fin d × Bool) ℂ),\n      (∀ x : CStarMatrix (Fin d × Bool) (Fin d × Bool) ℂ,\n        Matrix.trace (channel x) = Matrix.trace x) ∧\n      channel (rho false false) = rho false false ∧\n      channel (rho true true) = rho true true ∧\n      channel (rho false true) = channel (rho true false)\n",
+    "state": "preparing",
+    "target_digest": "02c837cd62054dfa2fec5b176ae0b975b7342cc7f44f6343a5070120487ba2f0"
+  },
+  "target_id": "proposition"
+}
