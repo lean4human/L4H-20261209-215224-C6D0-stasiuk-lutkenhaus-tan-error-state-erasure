@@ -24,6 +24,30 @@
           "value": "定理 2 假设 Eve 的两个错误态相等。若猜想中的操作存在，就可以让两个错误态相等，同时保持决定定理阈值中量子切尔诺夫量的两个正确态。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero has no trace-one conditional states. Dimension one and every higher finite dimension are allowed. Coincident or rank-deficient states are included, and off-diagonal flag blocks are zero. The channel may act on arbitrary input operators and is required to satisfy all three equalities at once.",
+        "correspondence": {
+          "conclusion": "For each dimension and each ensemble there exists one CPTP map with exact fixed points at both correct labels 00 and 11 and identical outputs for the two error labels 01 and 10. This is the positive conjecture, and wishpool_disproof supplies the direction for a submitted refutation.",
+          "correspondence": "The frozen README and Target.lean agree on the finite domain, four inputs, complements, two half-weight orthogonal flag blocks, joint channel type, universal trace preservation, both correct-state equalities and the error-output equality. The actual decoded bilingual publication reproduces these requirements and is rendered by the supplied KaTeX record.",
+          "definitions": "The density-state subtype enforces positivity and trace one. Fin d × Bool is a basis of ET and the diagonal flag blocks in rhoET implement the two terms of equation (6) literally, using Boolean negation for the complemented outputs. The channel has a completely positive map type and a separate universal trace identity.",
+          "hypotheses": "All four normalized conditional input states share the same finite-dimensional complex Hilbert space. The public flip bit is binary with the two one-half coefficients displayed in equation (6). No initial equality or distinguishability of the states is required. The existential operation is allowed to act jointly on the entire ET system.",
+          "reviewer": "site-review-u1L-K0rTdOFPRIC04x_un_r6SoW8wSamFw63wR5KzvE",
+          "scope": "The target formalizes the precise finite-dimensional operation in the paragraph after Theorem 2. The broader question of existence of an observationally equivalent replacement attack satisfying equal error states, the theorem’s key-rate conclusion, and other open research questions in the article require independent statements. The prior-solution reference and source registration preserve the authors’ original conjecture and the separate TrureTuring refutation.",
+          "source_statement": "arXiv:2212.06975v3, §III A, p. 5, immediately after Theorem 2, proposes that Eve can always operate on her side information to make the two error states equal while keeping the two correct states unchanged. The flagged conditional states are written in equation (6), §II, p. 3, with the pre-symmetrization states specified in equation (4), p. 2. Issue #24328 fixes the finite-dimensional operational interpretation."
+        },
+        "dependencies": "The frozen target imports Mathlib completely positive maps, C-star matrices and matrix order. Its data and all equalities are defined directly in Target.lean. The fixed upstream result uses the same rhoET expression and packages complete positivity and universal trace preservation as QuantumChannel. The declared solution cites that result at the full SHA, with CI responsible for elaboration and verification.",
+        "domains": "Finite complex Hilbert spaces are represented in an orthonormal basis by Fin d; the two outcome labels and public flag are Boolean. CStarMatrix represents the full square complex matrix algebra on Fin d × Bool, so the channel has the stipulated joint domain and codomain.",
+        "evidence": {
+          "audit_sha256": "54508da071d938775dcb76dbc401168d36a28902c8fa4fb4e9a93feb2afd070b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80e435bd503cf766d68993a102c6c7a9c30477dac2d3546fcfbaf117b8d3ec29"
+        },
+        "nonvacuity": "There are valid normalized density operators in every positive dimension. In dimension one four identical scalar states produce identical normalized flagged matrices, and the identity channel satisfies all requirements in this instance. The universal assertion also includes unequal conditional states.",
+        "preparer": "site-publication-9f0c7eb156a69159741099f409dbf66739c359de",
+        "reviewer": "site-review-u1L-K0rTdOFPRIC04x_un_r6SoW8wSamFw63wR5KzvE",
+        "source_sha256": "691cb16a9c9bd5491480fe6f77270bb5f9c15803937271c0e7672e84714e570e",
+        "target_digest": "02c837cd62054dfa2fec5b176ae0b975b7342cc7f44f6343a5070120487ba2f0"
+      },
       "source": {
         "authors": [
           "Mikka Stasiuk",
@@ -36,7 +60,7 @@
         "revision": "9f0c7eb156a69159741099f409dbf66739c359de",
         "sha256": "691cb16a9c9bd5491480fe6f77270bb5f9c15803937271c0e7672e84714e570e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "02c837cd62054dfa2fec5b176ae0b975b7342cc7f44f6343a5070120487ba2f0"
     }
   }
