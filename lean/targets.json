@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215224-C6D0-stasiuk-lutkenhaus-tan-error-state-erasure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $E$ be a finite-dimensional complex Hilbert space and let $\\sigma_{E\\mid ab}$, for $a,b\\in\\{0,1\\}$, be Eve’s four conditional density operators conditioned on Alice’s and Bob’s binary outputs in a key-generation round before bit symmetrization. Write $\\bar a=a\\oplus 1$ and $\\bar b=b\\oplus 1$. On $E\\otimes T$, where $T$ is the public flip-bit register, form the states in equation (6) of the paper\n$$\n\\rho_{ET\\mid ab}\n=\\tfrac12\\sigma_{E\\mid ab}\\otimes |0\\rangle\\langle 0|_T\n+\\tfrac12\\sigma_{E\\mid\\bar a\\bar b}\\otimes |1\\rangle\\langle 1|_T.\n$$\n\nFor every such $E$ and every choice of the four states, does there exist a single completely positive trace-preserving map $\\Phi$ from operators on $E\\otimes T$ to operators on $E\\otimes T$ satisfying the following equalities?\n$$\n\\begin{aligned}\n\\Phi(\\rho_{ET\\mid 00}) &= \\rho_{ET\\mid 00},\\\\\n\\Phi(\\rho_{ET\\mid 11}) &= \\rho_{ET\\mid 11},\\\\\n\\Phi(\\rho_{ET\\mid 01}) &= \\Phi(\\rho_{ET\\mid 10})\n\\end{aligned}\n$$",
+          "title": "Stasiuk–Lütkenhaus–Tan operational error-state erasure conjecture",
+          "value": "Theorem 2 assumes equality of Eve’s two error states. If the proposed operation existed, it could enforce that equality while preserving both states that determine the quantum Chernoff quantity in the theorem’s threshold."
+        },
+        "zh": {
+          "statement": "设 $E$ 为有限维复希尔伯特空间，$\\sigma_{E\\mid ab}$ 为对称化前，Eve 在密钥生成轮次中以 Alice 与 Bob 的输出 $a,b\\in\\{0,1\\}$ 为条件得到的四个密度算子。记 $\\bar a=a\\oplus 1$、$\\bar b=b\\oplus 1$。在 $E\\otimes T$ 上按原文式 (6) 定义条件态，其中 $T$ 为公开翻转比特寄存器。\n$$\n\\rho_{ET\\mid ab}\n=\\tfrac12\\sigma_{E\\mid ab}\\otimes |0\\rangle\\langle 0|_T\n+\\tfrac12\\sigma_{E\\mid\\bar a\\bar b}\\otimes |1\\rangle\\langle 1|_T.\n$$\n\n对每个这样的 $E$ 和任意四个条件态，是否都存在同一个从 $E\\otimes T$ 上的算子到 $E\\otimes T$ 上的算子的完全正保迹映射 $\\Phi$，同时满足下列三式？\n$$\n\\begin{aligned}\n\\Phi(\\rho_{ET\\mid 00}) &= \\rho_{ET\\mid 00},\\\\\n\\Phi(\\rho_{ET\\mid 11}) &= \\rho_{ET\\mid 11},\\\\\n\\Phi(\\rho_{ET\\mid 01}) &= \\Phi(\\rho_{ET\\mid 10})\n\\end{aligned}\n$$",
+          "title": "Stasiuk–Lütkenhaus–Tan 的操作性错误态擦除猜想",
+          "value": "定理 2 假设 Eve 的两个错误态相等。若猜想中的操作存在，就可以让两个错误态相等，同时保持决定定理阈值中量子切尔诺夫量的两个正确态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikka Stasiuk",
+          "Norbert Lütkenhaus",
+          "Ernest Y.-Z. Tan"
+        ],
+        "locator": "arXiv:2212.06975v3, §III A, p. 5, paragraph immediately after Theorem 2, beginning “Observe that Theorems 1 and 2 yield almost complementary” and containing “Eve can indeed always perform an operation on her side-information”. See §II, p. 3, equations (5)–(6) for the public flag and its two branches.",
+        "path": "README.md",
+        "prior_credit": "Stasiuk, Lütkenhaus and Tan posed the conjecture in the paragraph following Theorem 2. TrureTuring’s D5.S3.Quantum.Foundation.StasiukLutkenhausTanErrorStateErasureRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 refutes the universal operational assertion with an Eve system of dimension two, keeping the full public bit and allowing an arbitrary joint channel on ET.",
+        "revision": "9f0c7eb156a69159741099f409dbf66739c359de",
+        "sha256": "691cb16a9c9bd5491480fe6f77270bb5f9c15803937271c0e7672e84714e570e"
+      },
+      "state": "preparing",
+      "target_digest": "02c837cd62054dfa2fec5b176ae0b975b7342cc7f44f6343a5070120487ba2f0"
+    }
+  }
 }
