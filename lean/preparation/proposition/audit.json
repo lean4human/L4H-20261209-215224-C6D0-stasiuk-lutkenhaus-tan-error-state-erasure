@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Every positive finite dimension is included. Fin 0 admits no trace-one density matrix, so the empty-dimensional quantified case is vacuous and adds no physical instance.",
+      "clause": "finite-ensemble",
+      "conclusion": "For each dimension and each ensemble the positive proposition asks for existence of the channel in the subsequent clauses.",
+      "definitions": "A choice of orthonormal basis identifies a finite complex Hilbert space with coordinates indexed by Fin d. The two Boolean arguments index precisely the four pairs.",
+      "dependencies": "Fin, Bool, complex CStarMatrix and the explicitly defined DensityState supply the entire domain. The identification with the Hilbert-space description is by an orthonormal basis.",
+      "hypotheses": "The four inputs are normalized density operators on the same Eve system, with the binary key-generation labels specified in equation (4). No purity or rank restriction is imposed.",
+      "nonvacuity": "For d = 1 the scalar matrix with entry 1 defines a density operator, and arbitrary positive dimensions admit normalized pure states. Thus the ensemble type has genuine instances.",
+      "quantifiers": "The universal dimension d and universal function of two Boolean values quantify over every finite-dimensional four-state ensemble before any channel is chosen.",
+      "scope_and_credit": "Equation (4) on p. 2 describes the pre-symmetrization states. The universal finite-state operational interpretation is recorded in TrureTuring issue #24328 and the archived statement echo.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient and coincident states are allowed. The zero matrix fails trace one, and the zero-dimensional case has no legal input.",
+      "clause": "density-operators",
+      "conclusion": "Each entry of the ensemble is a density operator, so the flagged construction uses normalized positive inputs as stipulated in the manuscript.",
+      "definitions": "CStarMatrix is a square complex matrix algebra. With MatrixOrder, the condition 0 ≤ rho expresses positive semidefiniteness, and Matrix.trace rho = 1 expresses normalization.",
+      "dependencies": "The imports for CStarMatrix and matrix order and the complex matrix trace give exactly the two conditions. No physical attack model is introduced into the subtype.",
+      "hypotheses": "Both positivity and trace one are mandatory by subtype membership. There is no assumption that different labels have distinct states or that the matrices are invertible.",
+      "nonvacuity": "The rank-one projector onto a basis vector is a positive trace-one matrix in any positive dimension, giving admissible conditional states.",
+      "quantifiers": "The dependent subtype condition applies to every value of sigma, hence to all four conditional inputs for every dimension.",
+      "scope_and_credit": "This is the standard density-operator meaning of the conditional quantum states in equation (4), elaborated explicitly in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both bit values are included, and both bits are flipped together in the true branch. No extra flag value or independent flip is introduced.",
+      "clause": "complements-and-flag",
+      "conclusion": "The flag branch is the correct one for every binary pair. In particular, flipping 00 gives 11 and flipping 01 gives 10.",
+      "definitions": "Boolean negation !a and !b are exactly XOR with one. Fin d × Bool indexes the tensor product of the Eve space and the two-dimensional public register.",
+      "dependencies": "The finite product indices and Boolean negation implement the public flip bit of the symmetrization discussion preceding equations (5) and (6).",
+      "hypotheses": "The labels in equation (6) are symmetrized output labels. The flag zero uses the uncomplemented conditional state, and flag one uses both complemented labels.",
+      "nonvacuity": "Whenever sigma is admissible, both flag branches exist and each contains one of its density operators, including the balanced scalar example.",
+      "quantifiers": "For each pair a,b and each flag coordinate, the branch is fixed by the same Boolean complement rule independently of the selected channel.",
+      "scope_and_credit": "The source of the flag convention is Stasiuk, Lütkenhaus and Tan, §II, p. 3, with the explicit complement definition immediately following equation (6).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At differing row and column flags the matrix entry is zero. At matching flags either Boolean branch is allowed, including zero eigenvalues within the density blocks.",
+      "clause": "half-weight-blocks",
+      "conclusion": "The entrywise matrix is exactly the sum of the two tensor products displayed in the frozen formula and has total trace one by the two half-weight blocks.",
+      "definitions": "The two diagonal flag blocks are one half of the corresponding sigma matrices. The Kronecker delta for the rank-one flag projectors makes every cross-flag entry zero.",
+      "dependencies": "Matrix product indexing and the scalar 1 / 2 in ℂ express the same tensor decomposition without requiring an additional tensor-product identification theorem in the target.",
+      "hypotheses": "Both sigma blocks are positive and have trace one. Both orthogonal flag projectors enter with coefficient one half, as written in equation (6).",
+      "nonvacuity": "In dimension one with each sigma equal to [1], the flagged matrix has two diagonal entries 1/2, so the matrix is a legitimate normalized state.",
+      "quantifiers": "The entry rule holds for every row and column in Fin d × Bool and for every pair of binary outputs before any existential choice of channel.",
+      "scope_and_credit": "This is the literal equation (6), p. 3. The archive documents the equal-weight operational convention and a balanced realization of arbitrary finite ensembles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The map may mix or coherently process the flag and Eve coordinates. Equal input states are permitted and the quantification covers all joint completely positive maps.",
+      "clause": "one-joint-completely-positive-map",
+      "conclusion": "The existence of a single joint map with all three state equalities is the operational formulation of the conjectured action on Eve’s side information.",
+      "definitions": "The CompletelyPositiveMap type is a completely positive complex-linear map between the two copies of the full ET matrix algebra.",
+      "dependencies": "The Mathlib CompletelyPositiveMap type and the explicit trace condition represent a quantum channel. In the upstream claim these are packaged as QuantumChannel.",
+      "hypotheses": "The input and output are operators on the same full joint system. Trace preservation is added by the next conjunct. No restriction to a flag-controlled or product map is stated.",
+      "nonvacuity": "The identity channel is a completely positive trace-preserving map on the full ET algebra and satisfies the desired equalities when all four states coincide.",
+      "quantifiers": "The channel is existentially quantified after d and sigma, and one channel is shared by all of the following conjuncts for that ensemble.",
+      "scope_and_credit": "The paragraph after Theorem 2 on p. 5 proposes a single operation on Eve’s side information. The precise joint ET interpretation is fixed by issue #24328.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is required for arbitrary complex matrices, including zero, non-Hermitian and nonpositive matrices. This is the usual linear trace-preservation condition.",
+      "clause": "trace-preservation",
+      "conclusion": "The universal trace identity supplies the TP part of the CPTP requirement, so preserving trace for the four special states alone would be insufficient.",
+      "definitions": "Matrix.trace is the ordinary sum of diagonal entries. The equation states equality of the input trace and output trace for the same operator x.",
+      "dependencies": "Complete positivity comes from the channel type, and trace preservation is an explicit universal equation. The archived upstream QuantumChannel packages these conditions.",
+      "hypotheses": "The map has the same finite joint ET input and output algebras. The manuscript explicitly calls it trace preserving in the question preceding the displayed equalities.",
+      "nonvacuity": "The identity map preserves trace on every input, showing that complete positivity and trace preservation are jointly attainable independent of the erasure requirement.",
+      "quantifiers": "For the chosen completely positive map, trace preservation is required for every operator x in its full input algebra, in addition to the three simultaneous equalities.",
+      "scope_and_credit": "The CPTP convention makes precise the physical operation proposed on p. 5 and the preregistered joint-channel interpretation in issue #24328.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the two correct conditional states coincide, the two fixed-point constraints may coincide. The target also permits distinct correct states and rank-deficient inputs.",
+      "clause": "preserve-correct-00",
+      "conclusion": "The first equation requires exact equality of the output with the original correct-state operator at label 00.",
+      "definitions": "rho false false is the CStarMatrix.ofMatrix representation of rhoET sigma false false, corresponding to the state conditioned on the correct output 00.",
+      "dependencies": "The local rho abbreviation uses CStarMatrix.ofMatrix and the already audited rhoET. The fixed-point condition is literal equality of operators.",
+      "hypotheses": "The state uses the two half-weight public-flag branches specified by equation (6). The channel already has the complete positivity and trace-preserving requirements.",
+      "nonvacuity": "The identity channel fixes rho false false for every ensemble. The full statement also has satisfying ensembles with all four inputs equal.",
+      "quantifiers": "For each input ensemble the same existentially chosen channel must fix rho for the particular Boolean pair false,false, concurrently with the other requirements.",
+      "scope_and_credit": "The source on p. 5 explicitly says the states rhoET|00 and rhoET|11 are kept unchanged. This clause preserves the first state separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both correct labels remain present, even if their conditional states happen to coincide. The equality applies to the entire joint state including its flag.",
+      "clause": "preserve-correct-11",
+      "conclusion": "The second equation requires exact equality of the output with the original correct-state operator at label 11.",
+      "definitions": "rho true true represents the correct output 11 conditional state. In the true flag block it uses sigma false false, by the simultaneous complement rule.",
+      "dependencies": "The same local rho abbreviation and equality on CStarMatrix are used. There is no loss of the flag coordinate through a partial trace.",
+      "hypotheses": "The state is constructed from the same four normalized inputs and the same public bit. The trace-preserving completely positive channel is shared with all other clauses.",
+      "nonvacuity": "The identity channel fixes rho true true. In the scalar equal-input example it simultaneously fixes both correct states and identifies the error outputs.",
+      "quantifiers": "For each ensemble the same existentially chosen channel must also fix rho for the Boolean pair true,true, independently of its equality at false,false.",
+      "scope_and_credit": "The second exact fixed-point requirement is the other half of the source’s instruction to keep rhoET|00 and rhoET|11 unchanged in the paragraph after Theorem 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the error inputs are already equal the identity channel meets all the requirements. The quantifier also includes ensembles with unequal error inputs.",
+      "clause": "identify-error-outputs",
+      "conclusion": "Both error states must have identical outputs. The positive existential assertion is exactly the condition the proposed operational erasure would achieve.",
+      "definitions": "The Boolean pairs false,true and true,false represent labels 01 and 10. Their images are operators on the full joint Eve and public-bit algebra.",
+      "dependencies": "The same rhoET definition and the single CompletelyPositiveMap are used for both sides of the exact operator equality. The proof direction is governed by negation of the whole target.",
+      "hypotheses": "No initial equality of the two error states is assumed. The four normalized inputs are arbitrary, and the chosen channel is CPTP and must also fix the correct states.",
+      "nonvacuity": "An all-equal ensemble supplies a concrete satisfying case of the conjuncts. The archived upstream refutation uses dimension two to refute the universal assertion.",
+      "quantifiers": "The equality concerns the two specified error cases of each ensemble and uses the channel already quantified for both correct-state preservation requirements.",
+      "scope_and_credit": "The extra hypothesis of Theorem 2 is rhoET|01 = rhoET|10. The conjecture on p. 5 proposes realizing it by an operation. The frozen claim addresses that specific operation, and the broader replacement-attack question has its own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80e435bd503cf766d68993a102c6c7a9c30477dac2d3546fcfbaf117b8d3ec29",
+  "repository": "lean4human/L4H-20261209-215224-C6D0-stasiuk-lutkenhaus-tan-error-state-erasure",
+  "reviewer_operation": "site-review-u1L-K0rTdOFPRIC04x_un_r6SoW8wSamFw63wR5KzvE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript’s complete question consists of an arbitrary finite-dimensional ensemble of four normalized density operators, the flag and bit complement definitions of equation (6), one joint completely positive trace-preserving map, separate exact preservation of both correct states, and equality of the two error outputs. All nine frozen source clauses have exact README and Lean anchors. Equations (4)–(6) and the full paragraph after Theorem 2 establish the intended operational source, while the prior-solution reference and the archive fix this specific interpretation. The actual publication content, both locale formulas, and the frozen Lean bytes match the candidate. The distinct question of replacing an attack and the other research questions each have independent coordinates in the review evidence.",
+  "source_digest": "691cb16a9c9bd5491480fe6f77270bb5f9c15803937271c0e7672e84714e570e",
+  "target_id": "proposition"
+}
